@@ -22,7 +22,9 @@ Deployment uses the HMCTS infrastructure pipeline through [Jenkinsfile_CNP](Jenk
 
 The following Key Vault settings are managed in [key-vaults.tf](key-vaults.tf), with defaults in [variables.tf](variables.tf).
 
-| Vault key | Purpose | Consumed by | Default |
-| --- | --- | --- | --- |
-| `MaxFileUploadSizeInMegabytes` | Maximum individual file upload size. | Modernised Gateway / DARTS API | 350 MB |
-| `MaxFileUploadRequestSizeInMegabytes` | Maximum upload request size. | DARTS API | 360 MB |
+| Vault key | Terraform input | Purpose | Consumed by | Default |
+| --- | --- | --- | --- | --- |
+| `MaxFileUploadSizeInMegabytes` | `max-file-upload-megabytes` | Maximum size of an individual file. | Modernised Gateway / DARTS API | 350 MB |
+| `MaxFileUploadRequestSizeInMegabytes` | `max-file-upload-request-megabytes` | Maximum size of the entire upload request. | DARTS API | 360 MB |
+
+To change a limit for one environment, set the corresponding Terraform input in that environment’s `.tfvars` file.
